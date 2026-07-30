@@ -80,7 +80,7 @@ State machine diagram <!--in progress -->
 |- button       |GPIO 33        | Pull-up 1kΩ|
 |Action button  |GPIO 34        | Pull-up 1kΩ|
 
->[!IMPORTANT] 
+> [!IMPORTANT] 
 > TFT_eSPI Configuration
 > Edit `Arduino/libraries/TFT_eSPI/User_Setup.h`, to match these pin assignments for ESP32 (around line 210). Save the file before uploading your sketch.
 
