@@ -1,5 +1,9 @@
 # Desk_pomodoro
-:star2: A fully customizable built-in Pomodoro timer, built using an ESP32, a TFT display, a NeoPixel LED ring, and LVGL v9
+:star2: A fully customizable built-in Pomodoro timer, built using an ESP32, a TFT display, a NeoPixel LED ring, and LVGL
+
+> [!NOTE]
+> This project is currently underway. This README explains what I would like to create. 
+>> To see its progress, here is the [Roadmap/To-Do List](#️-roadmap--todo)
 
 ## What is the Pomodoro Technique ?
 :hourglass: The Pomodoro Technique is a time-management method designed to improve focus and productivity. It involves:
@@ -82,7 +86,7 @@ State machine diagram <!--in progress -->
 
 > [!IMPORTANT] 
 > **TFT_eSPI Configuration**: 
-> Edit `Arduino/libraries/TFT_eSPI/User_Setup.h`, to match these pin assignments for ESP32 (around line 210). Save the file before uploading your sketch.
+>> Edit `Arduino/libraries/TFT_eSPI/User_Setup.h`, to match these pin assignments for ESP32 (around line 210). Save the file before uploading your sketch.
 
 ## 🧠 Software
 <!--### Architecture -->
@@ -112,12 +116,13 @@ Use the LVGL online image converter
 
 -->
 
-## 🗺️ Roadmap
+## 🗺️ Roadmap / Todo
 - [X] State machine design
-- [x] TFT driver integration
-- [ ] LVGL driver integration
-- [ ] Image display from `.c` array
-- [x] Config screen + buttons
+- [x] Config TFT display + driver integration
+- [X] LVGL driver integration
+- [x] Displaying Text with LVGL
+- [ ] Display my own image
+- [ ] Config buttons
 - [X] NeoPixel ring animations per state
 - [ ] Animated visuals (plant, cat, fox)
 - [ ] Select the animation
