@@ -19,7 +19,7 @@ I discovered the Pomodoro Technique a while back. When I decided to try it, I wa
 - Online timers were too rigid.
 - The setups on YouTube were cute, but not customizable.
 
-So I decided to create my own Pomodoro timer for my desktop computer, adapted to my work pace. This project also allowed me to explore LVGL v9 for embedded user interfaces, animated designs, and customization, while putting my electronics and programming skills into practice.
+So I decided to create my own Pomodoro timer for my desktop computer, adapted to my work pace. This project also allowed me to explore LVGL for embedded user interfaces, animated designs, and customization, while putting my electronics and programming skills into practice.
 
 ## ✨ Features
 |Feature  | Description|
@@ -29,7 +29,7 @@ So I decided to create my own Pomodoro timer for my desktop computer, adapted to
 |🎨 LED ring color themes|Customize colors for work, break, and sleep modes|
 |🌙 Sleep mode|Long press on the action button to dim everything; press again to wake|
 |❌ Cancel anytime|Dedicated action button to stop the current session and return to config|
-|👆 UI|Built with LVGL v9 — smooth, responsive, and visually appealing|
+|👆 UI|Built with LVGL — smooth, responsive, and visually appealing|
 |🔌 USB powered|No battery needed — plug it in and it's ready|
 
 ## 🦊 Animated Visuals
@@ -80,7 +80,8 @@ State machine diagram <!--in progress -->
 |- button       |GPIO 33        | Pull-up 1kΩ|
 |Action button  |GPIO 34        | Pull-up 1kΩ|
 
-> [!tip] Important -- TFT_eSPI Configuration
+>[!IMPORTANT] 
+> TFT_eSPI Configuration
 > Edit `Arduino/libraries/TFT_eSPI/User_Setup.h`, to match these pin assignments for ESP32 (around line 210). Save the file before uploading your sketch.
 
 ## 🧠 Software
@@ -113,7 +114,8 @@ Use the LVGL online image converter
 
 ## 🗺️ Roadmap
 - [X] State machine design
-- [ ] TFT + LVGL v9 driver integration
+- [x] TFT driver integration
+- [ ] LVGL driver integration
 - [ ] Image display from `.c` array
 - [x] Config screen + buttons
 - [X] NeoPixel ring animations per state
