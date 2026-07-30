@@ -1,5 +1,5 @@
 # Desk_pomodoro
-:star2: A fully customizable built-in Pomodoro timer, built using an ESP32, a TFT display, a NeoPixel LED ring, and LVGL
+:star2: A fully customizable built-in Pomodoro timer, built using an ESP32, a TFT display, a NeoPixel LED ring, and using LVGL v9
 
 > [!NOTE]
 > This project is currently underway. This README explains what I would like to create. 
