@@ -1,5 +1,5 @@
 # Desk_pomodoro
-:star2: A fully customizable built-in Pomodoro timer, built using an ESP32, a TFT display, a NeoPixel LED ring, and using LVGL v9
+:star2: A fully customizable built-in Pomodoro timer, built using an ESP32, a TFT display, a NeoPixel LED ring, and using LVGL v8.3.11
 
 > [!NOTE]
 > This project is currently underway. This README explains what I would like to create. 
@@ -95,7 +95,7 @@ State machine diagram <!--in progress -->
 
 |Library|Version|Purpose|
 |:--|:--|:--|
-|LVGL|v9.x|Embedded GUI|
+|LVGL|v8.3.11|Embedded GUI|
 |TFT_eSPI|Latest|ILI9341 driver|
 |Adafruit NeoPixel|Latest|WS2812B ring|
 
@@ -104,15 +104,11 @@ State machine diagram <!--in progress -->
 - Arduino IDE 2.x
 - ESP32 board core installed via **Board Manager**
 - All libraries listed above installed via **Library Manager**
+- SquareLine Studio v1.6.1
 
 <!--
 
 ### Install & Flash
-### Convert your own image for LVGL
-Use the LVGL online image converter
-- Format: C array
-- Color format: RGB565 (to verify)
-- Output: Copy the `.c` file into `images/` and declare it as `extern const lv_img_dsc_t img_yourname;` (not sure yet)
 
 -->
 
@@ -121,7 +117,7 @@ Use the LVGL online image converter
 - [x] Config TFT display + driver integration
 - [X] LVGL driver integration
 - [x] Displaying Text with LVGL
-- [ ] Display my own image
+- [X] Display my own image
 - [ ] Config buttons
 - [X] NeoPixel ring animations per state
 - [ ] Animated visuals (plant, cat, fox)
