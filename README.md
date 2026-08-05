@@ -118,7 +118,7 @@ State machine diagram <!--in progress -->
 - [X] LVGL driver integration
 - [x] Displaying Text with LVGL
 - [X] Display my own image
-- [ ] Config buttons
+- [X] Config buttons
 - [X] NeoPixel ring animations per state
 - [ ] Animated visuals (plant, cat, fox)
 - [ ] Select the animation
