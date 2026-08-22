@@ -29,10 +29,10 @@ So I decided to create my own Pomodoro timer for my desktop computer, adapted to
 |Feature  | Description|
 |:--|:---|
 |⏱ Adjustable work timer|Choose between 20, 25, or 30 minutes depending on your task|
-|☕ Adjustable break timer|Short break: 5 or 10 min — Long break (after 4 sessions): 20 or 25 min|
-|🎨 LED ring color themes|Customize colors for work, break, and sleep modes|
+|☕ Adjustable break timer|Short break: 5, 10 or 15 min — Long break (after 4 sessions): 20, 25 or 30 min|
+|🎨 LED ring color themes|Customize colors for work, break depending of your mode|
 |🌙 Sleep mode|Long press on the action button to dim everything; press again to wake|
-|❌ Cancel anytime|Dedicated action button to stop the current session and return to config|
+|❌ Cancel anytime|Dedicated button 3 to stop the current session and return to config|
 |👆 UI|Built with LVGL — smooth, responsive, and visually appealing|
 |🔌 USB powered|No battery needed — plug it in and it's ready|
 
@@ -53,9 +53,9 @@ State machine diagram <!--in progress -->
 ### Button Logic
 |Button|Short Press|Long Press|
 |:--:|:--|:--|
-|+|Add 5 minutes (config mode)||
-|-|Remove 5 minutes (config mode)||
-|Action| |Sleep/Wake (config mode) / Go to config mode|
+|1|Choose minutes/mode (config mode)||
+|2|Choose minutes/mode (config mode)||
+|3|Choose minutes/mode |Sleep/Wake (config mode) / Go to config mode|
 
 
 
@@ -66,9 +66,9 @@ State machine diagram <!--in progress -->
 | Microcontroller   | ESP32-WROOM-32    |       |
 |Screen             |Adafruit ILI9341   |       |
 |LED ring           |Adafruit NeoPixel  |       |
-|+ button           |push button        |       |
-|- button           |push button        |       |
-|Action button      |push button        |       |
+|Button 1           |push button        |       |
+|Button 2           |push button        |       |
+|Button 3           |push button        |       |
 
 ### Wiring — ESP32 Pinout table
 | Signal        | GPIO ESP32    | Component|
@@ -80,9 +80,9 @@ State machine diagram <!--in progress -->
 |TFT_DC         |GPIO 4         | ILI9341 DC|
 |TFT_RST        |GPIO EN        | ILI9341 RST|
 |LED ring DI    |GPIO 26        | Adafruit NeoPixel|
-|+ button       |GPIO 32        | Pull-up 1kΩ|
-|- button       |GPIO 33        | Pull-up 1kΩ|
-|Action button  |GPIO 34        | Pull-up 1kΩ|
+|Button 1       |GPIO 32        | Pull-up 1kΩ|
+|Button 2       |GPIO 33        | Pull-up 1kΩ|
+|Button 3       |GPIO 34        | Pull-up 1kΩ|
 
 > [!IMPORTANT] 
 > **TFT_eSPI Configuration**: 

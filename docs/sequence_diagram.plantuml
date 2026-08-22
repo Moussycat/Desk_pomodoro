@@ -1,0 +1,122 @@
+@startuml
+title Pomodoro Sequence Diagram
+
+actor User
+
+participant Pomodoro
+participant Manager
+participant Configurator
+participant Display
+participant ButtonManager
+participant Button
+participant Cycler
+participant Lighting
+participant Timer
+
+== Startup ==
+
+Pomodoro -> Manager : Start
+Manager -> Configurator : Start configuration
+
+Configurator -> Display : Show general configuration page
+
+Configurator -> ButtonManager : Wait for button input
+ButtonManager -> Button : Wait for button state
+User -> Button : Press button
+Button --> ButtonManager : Button pressed
+ButtonManager --> Configurator : Button pressed
+
+Configurator -> Display : Show visual configuration page
+
+Configurator -> ButtonManager : Wait for button input
+ButtonManager -> Button : Wait for button state
+User -> Button : Press button
+Button --> ButtonManager : Button pressed
+ButtonManager --> Configurator : Button pressed
+
+Configurator -> Display : Show work time configuration page
+
+Configurator -> ButtonManager : Wait for button input
+ButtonManager -> Button : Wait for button state
+User -> Button : Press button
+Button --> ButtonManager : Button pressed
+ButtonManager --> Configurator : Button pressed
+
+Configurator -> Display : Show short break time configuration page
+
+Configurator -> ButtonManager : Wait for button input
+ButtonManager -> Button : Wait for button state
+User -> Button : Press button
+Button --> ButtonManager : Button pressed
+ButtonManager --> Configurator : Button pressed
+
+Configurator -> Display : Show long break time configuration page
+
+Configurator -> ButtonManager : Wait for button input
+ButtonManager -> Button : Wait for button state
+User -> Button : Press button
+Button --> ButtonManager : Button pressed
+ButtonManager --> Configurator : Button pressed
+
+Configurator --> Manager : Configuration completed
+
+Manager -> Cycler : Start
+
+== Repeat 3 times ==
+
+loop Repeat 3 times
+
+    Cycler -> Display : Show work page
+    Cycler -> Lighting : Turn on
+    Cycler -> Timer : Start
+
+    loop Every X time
+        Timer -> Cycler : Every X time
+        Cycler -> Lighting : Turn off one lighting section
+    end
+
+    Timer --> Cycler : Timer finished
+    Cycler -> Lighting : Turn off
+
+    Cycler -> Display : Show short break page
+    Cycler -> Lighting : Turn on
+    Cycler -> Timer : Start
+
+    loop Every X time
+        Timer -> Cycler : Every X time
+        Cycler -> Lighting : Turn off one lighting section
+    end
+
+    Timer --> Cycler : Timer finished
+    Cycler -> Lighting : Turn off
+
+end
+
+== Final cycle ==
+
+Cycler -> Display : Show work page
+Cycler -> Lighting : Turn on
+Cycler -> Timer : Start
+
+loop Every X time
+    Timer -> Cycler : Every X time
+    Cycler -> Lighting : Turn off one lighting section
+end
+
+Timer --> Cycler : Timer finished
+Cycler -> Lighting : Turn off
+
+Cycler -> Display : Show long break page
+Cycler -> Lighting : Turn on
+Cycler -> Timer : Start
+
+loop Every X time
+    Timer -> Cycler : Every X time
+    Cycler -> Lighting : Turn off one lighting section
+end
+
+Timer --> Cycler : Timer finished
+Cycler -> Lighting : Turn off
+
+Cycler --> Manager : Cycle completed
+@enduml
